@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurul Rasyiqah portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a web developer and graphic designer. Visitors read a profile, browse selected projects, links to app and website designs in Figma, a gallery of printed graphic design work, a work timeline, skills and education, and copy contact details. Clean white layout with a bold green hero band, like a developer or designer CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef5f0);--soft:light-dark(#4a4f58,#a9b8ae);--line:light-dark(#e3e7e5,#1e3328);--mist:light-dark(#eafaf2,#0d2117);--green:#00a862;--deep:light-dark(#006e40,#3fd48f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+a{color:var(--deep)}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav b{font-family:'Space Grotesk';font-weight:600;font-size:19px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px}
+nav .links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap}
+nav .links a:hover{background:var(--mist)}
+@media(max-width:640px){nav .links a:not(.c){display:none}}
+</style>
+<nav><div class="wrap"><b>Nurul Rasyiqah</b><div class="links scroll"><a href="#work">Work</a><a href="#figma">UI/UX</a><a href="#design">Graphics</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="c" href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:var(--green);color:#04150c;padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:10px 0 18px}
+.hero .role{font-weight:600;font-size:18px}
+.hero p{font-size:17px;max-width:34em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.cta .p{background:#04150c;color:#fff}.cta .s{border:2px solid #04150c;color:#04150c}
+.shot{position:relative}
+.win{background:#fff;color:#0b0b10;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,40,20,.45);overflow:hidden}
+.bar{display:flex;gap:6px;padding:12px 14px;background:#f1f4f2}.bar i{width:10px;height:10px;border-radius:50%;background:#cfd6d2}
+.app{display:grid;grid-template-columns:90px minmax(0,1fr)}
+.side{background:#0b3d27;padding:14px 10px;display:flex;flex-direction:column;gap:9px}.side span{height:8px;border-radius:4px;background:rgba(255,255,255,.25)}.side span:first-child{background:#00a862;width:70%}
+.main{padding:16px;display:grid;gap:12px}
+.main .t{font:600 15px 'Space Grotesk'}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpis div{background:#eafaf2;border-radius:10px;padding:8px 10px;font-size:11px;color:#3c4a42}.kpis b{display:block;font:600 20px 'Space Grotesk';color:#0b0b10}
+.rows div{display:flex;align-items:center;gap:8px;font-size:12px;padding:7px 0;border-top:1px solid #eef1ef}
+.rows em{font-style:normal;margin-left:auto;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.hi{background:#ffe1dc;color:#a3261a}.md{background:#fff1cc;color:#7a5600}.lo{background:#d9f5e6;color:#0a6b3e}
+.phone{position:absolute;right:-14px;bottom:-34px;width:31%;background:#0b0b10;border-radius:22px;padding:7px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.phone div{background:#fff3f6;border-radius:16px;aspect-ratio:9/17;padding:10px;display:grid;gap:7px;align-content:start}
+.phone s{display:block;text-decoration:none;border-radius:10px;background:#f7c6d4;aspect-ratio:1}.phone u{display:block;height:7px;border-radius:4px;background:#e9a5b8;text-decoration:none}
+.cap{font-size:13px;margin-top:46px;opacity:.85}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{right:6px}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<div class="role">Web Developer · Graphic Designer · IT Support &amp; Administration</div>
+<h1>Hi, I'm Nurul Rasyiqah.</h1>
+<p>I build database-driven web systems with Laravel and design the interfaces and graphics around them. I'm currently developing e-Risk, UMPSA's internal risk-reporting system, as a Technical Executive Officer.</p>
+<div class="cta"><a class="p" href="#work">See my work</a><a class="s" href="#contact">Get in touch</a></div>
+</div>
+<div class="shot" aria-hidden="true">
+<div class="win"><div class="bar"><i></i><i></i><i></i></div>
+<div class="app"><div class="side"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="main"><div class="t">e-Risk · Risk register</div>
+<div class="kpis"><div><b>Pekan</b>Branch</div><div><b>Gambang</b>Branch</div><div><b>Review</b>Status</div></div>
+<div class="rows"><div>Lab equipment failure<em class="hi">High</em></div><div>Network downtime<em class="md">Medium</em></div><div>Document backup<em class="lo">Low</em></div><div>Facility access<em class="md">Medium</em></div></div>
+</div></div></div>
+<div class="phone"><div><s></s><u></u><u style="width:60%"></u><s></s><u></u></div></div>
+<div class="cap">Illustration of the kind of systems and apps I build.</div>
+</div>
+</div></header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
+.me{display:block;width:min(100%,320px);height:auto;border-radius:24px;aspect-ratio:1;object-fit:cover}
+.about p{font-size:17px;margin:0 0 16px;max-width:38em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.facts div{border-top:3px solid var(--green);padding-top:10px;font-size:14px;color:var(--soft)}.facts b{display:block;font:600 26px 'Space Grotesk';color:var(--ink)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.me{width:200px}}
+</style>
+<section class="about"><div class="wrap">
+<div><h2>About me</h2><img class="me" src="img/rasyiqah.jpg" alt="Nurul Rasyiqah" width="864" height="865"></div>
+<div>
+<p>I'm an adaptable IT professional who works across web development, UI/UX and graphic design. I picked up hands-on experience through internships, academic projects and now a full-time role building internal systems at a university.</p>
+<p>Outside of code I've designed posters, banners and event materials, trained staff on Canva, and handled HR and administrative support. I communicate clearly and I'm known for getting things done quickly and reliably.</p>
+<div class="facts"><div><b>Laravel</b>Main web framework</div><div><b>Figma</b>Interface design</div><div><b>B.IT</b>UiTM, 2025</div></div>
+</div>
+</div></section>
+
+<style>
+#work{background:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .k{font-size:13px;font-weight:600;color:var(--deep)}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--mist);color:var(--ink)}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;border:0;background:#0b3d27;color:#fff}
+.card.big p{color:#cfe9db}.card.big .k{color:#5ee3a3}.card.big .tags span{background:rgba(255,255,255,.12);color:#fff}
+.flow{display:grid;gap:8px}.flow div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:15px}.flow b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#04150c;flex:none;font-size:14px}
+@media(max-width:760px){.card.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work"><div class="wrap">
+<h2>Selected work</h2>
+<div class="grid">
+<article class="card big">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="k">UMPSA · Dec 2025 – present</div>
+<h3 style="font-size:30px">e-Risk: internal risk-reporting system</h3>
+<p>A web system UMPSA officers use to report and manage risks across the university's Pekan and Gambang campuses. I build its web features and database modules for risk assessment and reporting.</p>
+<div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>System design</span></div>
+</div>
+<div class="flow" aria-label="How e-Risk works">
+<div><b>1</b>Officer reports a risk at Pekan or Gambang</div>
+<div><b>2</b>Risk is assessed and rated</div>
+<div><b>3</b>Actions are tracked to closure</div>
+<div><b>4</b>Reports roll up for management</div>
+</div>
+</article>
+<div id="cards" style="display:contents"></div>
+</div>
+</div></section>
+
+<style>
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.fc{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.fc .ic{width:48px;height:48px;border-radius:12px;background:var(--mist);display:grid;place-items:center;color:var(--deep)}
+.fc h3{font-size:21px}.fc p{margin:0;color:var(--soft);font-size:15px}
+.fc a.go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.intro{color:var(--soft);font-size:17px;max-width:40em;margin:-12px 0 28px}
+</style>
+<section id="figma"><div class="wrap">
+<h2>UI/UX designs in Figma</h2>
+<p class="intro">App and website interfaces I designed during my degree, often chosen by project groups as the designer. Each opens in Figma.</p>
+<div class="fg" id="figs"></div>
+</div></section>
+
+<style>
+#design{background:var(--mist)}
+.gal{columns:3 280px;column-gap:18px}
+.gal button{display:block;width:100%;margin:0 0 18px;padding:0;border:0;background:var(--bg);border-radius:14px;overflow:hidden;text-align:left;break-inside:avoid;box-shadow:0 1px 0 var(--line)}
+.gal img{display:block;width:100%;height:auto}
+.gal span{display:block;padding:12px 14px;font-size:14px;color:var(--ink)}.gal span b{display:block;font-weight:600}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px)}dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{display:block;max-width:100%;max-height:82vh;border-radius:10px;margin:0 auto}
+dialog p{color:#fff;text-align:center;margin:10px 0 0}
+dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border-radius:99px;border:0;background:#fff;color:#0b0b10;font-weight:600;padding:0 16px}
+</style>
+<section id="design"><div class="wrap">
+<h2>Graphic design</h2>
+<p class="intro">Made in Canva during my industrial training at Jabatan Kastam Diraja Malaysia, Pahang. Tap any piece to see it larger.</p>
+<div class="gal" id="gal"></div>
+</div></section>
+<dialog id="lb"><button id="lbx" aria-label="Close">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<style>
+.tl{display:grid;gap:0}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.job .d{font-weight:600;color:var(--deep);font-size:15px}
+.job h3{font-size:22px;margin-bottom:4px}.job .o{color:var(--soft);font-size:15px;margin-bottom:10px}
+.job ul{margin:0;padding-left:20px}.job li{margin:4px 0}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<div class="tl" id="jobs"></div>
+</div></section>
+
+<style>
+#skills{background:var(--mist)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.sk div{background:var(--bg);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.sk h3{font-size:19px;margin-bottom:12px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{padding:6px 12px;border-radius:10px;background:var(--mist);font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:56px}
+.edu div{border-top:3px solid var(--green);padding-top:14px}
+.edu b{display:block;font:600 19px/1.25 'Space Grotesk'}.edu span{display:block;color:var(--soft);font-size:15px;margin-top:4px}.edu em{font-style:normal;font-weight:600;color:var(--deep)}
+</style>
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="sk">
+<div><h3>Web development</h3><ul><li>Laravel</li><li>PHP</li><li>MySQL / SQL</li><li>Oracle SQL Developer</li><li>Laragon</li></ul></div>
+<div><h3>Design</h3><ul><li>Figma</li><li>Canva</li><li>UI/UX</li><li>Posters &amp; banners</li><li>Android Studio</li></ul></div>
+<div><h3>Office &amp; admin</h3><ul><li>Word (Intermediate)</li><li>Excel (Intermediate)</li><li>HR &amp; admin support</li></ul></div>
+<div><h3>Soft skills</h3><ul><li>Communication</li><li>Team leadership</li><li>Fast, reliable delivery</li><li>Adaptability</li><li>Training &amp; public speaking</li></ul></div>
+</div>
+<h2 style="margin-top:72px">Education</h2>
+<div class="edu" style="margin-top:0">
+<div><b>Bachelor of Information Technology</b><span>Universiti Teknologi MARA, Machang · 2023 – 2025</span><span>CGPA <em>3.31</em></span></div>
+<div><b>Diploma in Computer Science</b><span>Universiti Teknologi MARA, Raub · 2020 – 2023</span><span>CGPA <em>3.10</em></span></div>
+<div><b>SPM</b><span>SMA Tengku Ampuan Fatimah, Pekan · 2015 – 2019</span><span>Result <em>7A</em></span></div>
+</div>
+</div></section>
+
+<style>
+#contact{background:#0b3d27;color:#fff}
+#contact h2{color:#fff}
+#contact p{color:#cfe9db;font-size:17px;max-width:36em;margin:0 0 28px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ct div{background:rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ct small{display:block;color:#9fd8bb;font-size:13px}.ct span{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.ct button{margin-left:auto;min-height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--green);color:#04150c;font-weight:600}
+footer{background:#07291a;color:#9fd8bb;font-size:14px;padding:22px 0}
+</style>
+<section id="contact"><div class="wrap">
+<h2>Let's work together</h2>
+<p>Open to roles and projects in web development, UI/UX and graphic design, and IT administration. References available on request.</p>
+<div class="ct">
+<div><div><small>Email</small><span>syiqahrazak01@gmail.com</span></div><button data-c="syiqahrazak01@gmail.com">Copy</button></div>
+<div><div><small>Phone / WhatsApp</small><span>017-628 3097</span></div><button data-c="0176283097">Copy</button></div>
+<div><div><small>Based in</small><span>Pekan, Pahang, Malaysia</span></div></div>
+</div>
+</div></section>
+<footer><div class="wrap">© 2026 Nurul Rasyiqah binti Abdul Razak</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const work=[
+['UMPSA','KALAM blended-learning report','Laravel reporting system for blended learning (PTS), with a semester setup that keeps one semester active and archives the previous semester’s report data.',['Laravel','Reporting','Data archive']],
+['UMPSA','KPT student data extraction','Migrating old Oracle Forms exports for Ministry of Higher Education (KPT) student, thesis and supervisor data into SQL SELECT queries run in SQL Developer.',['Oracle SQL','SQL Developer','Data migration']],
+['Kastam Diraja Malaysia, Pahang','Cukai Dalam Negeri website prototype','Designed and built a website prototype for the department’s Cukai Dalam Negeri unit. Supervisors received it well; launch was held back by budget.',['Web design','Prototype','UI/UX']],
+['Kastam Diraja Malaysia, Pahang','Graphic design for events','Posters, Hari Raya invitation cards, event backdrops, stickers and programme banners for the department.',['Canva','Print','Branding']],
+['Kastam Diraja Malaysia, Pahang','Canva basics training','Appointed speaker for a Computer Basics programme, teaching staff how to design with Canva.',['Training','Public speaking','Canva']],
+['UiTM Machang · Final Year Project','Makeup e-commerce mobile app','An individual e-commerce app for makeup products, designed and developed from interface to working app.',['Android Studio','Figma','Mobile']],
+['Hasnah Insurance','Company website','Designed and deployed the company website during my diploma internship, alongside client-facing work as an insurance marketer.',['Web design','Deployment']]
+];
+document.getElementById('cards').innerHTML=work.map(([k,t,p,tags])=>`<article class="card"><div class="k">${esc(k)}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="tags">${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+const jobs=[
+['Dec 2025 – Present','Technical Executive Officer','Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA) · On-site',['Developing e-Risk, an internal system UMPSA officers use to report and manage risks across the Pekan and Gambang campuses.','Building web features and database modules for risk assessment and reporting workflows.']],
+['Mar 2025 – Jun 2025','Industrial Trainee: Website & Graphic Designer, Canva Speaker','Jabatan Kastam Diraja Malaysia, Pahang · On-site',['Designed and developed a website prototype for the Cukai Dalam Negeri unit.','Produced posters, Hari Raya invitation cards, event backdrops, stickers and banners.','Taught staff Canva basics as an appointed speaker.']],
+['Mar 2023 – Feb 2025','Mobile App & UI/UX Designer (Academic Projects)','Universiti Teknologi MARA, Machang',['Designed app and website interfaces in Figma for group assignments.','Final Year Project: individual e-commerce mobile app for makeup products.']],
+['Sep 2022 – Feb 2023','Diploma Intern: Website Designer & Insurance Marketer','Hasnah Insurance',['Designed the company website as the internship project, from design to deployment.','Built client communication skills as an insurance marketer.','Earned the team’s trust through consistent, reliable delivery.']]
+];
+document.getElementById('jobs').innerHTML=jobs.map(([d,t,o,li])=>`<div class="job"><div class="d">${esc(d)}</div><div><h3>${esc(t)}</h3><div class="o">${esc(o)}</div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+const figs=[
+['Mobile app','Safe Alert','An app for students to report bullying in school.','https://www.figma.com/design/khuckgdmPrrfTWqwwslanT/Safe-Alert-User?t=UgjMCLul4v7KrqYQ-1'],
+['Mobile app','The Food Apps','Scan the ingredients you have and get recipes. Doubles as a personal recipe diary where users add and edit their own recipes.','https://www.figma.com/design/aTDEQJjuXgr9JK0I9gLBwG/The-Food-Apps?node-id=0-1&t=UgjMCLul4v7KrqYQ-1'],
+['Mobile app','UiTMKCK Buyer','A campus ordering app for UiTM Machang students.','https://www.figma.com/design/Fsv9IvHXQuXMVnyCgvPyB0/UiTMCK?node-id=33-3&t=BvtnLvFj4TRM7M0m-1'],
+['Mobile app','UiTMKCK Rider','The companion app for riders delivering orders to UiTM Machang students.','https://www.figma.com/design/Fsv9IvHXQuXMVnyCgvPyB0/UiTMCK?node-id=33-4&t=BvtnLvFj4TRM7M0m-1'],
+['Website','Health & Wellness','A healthy-living website where users can also book online workout classes.','https://www.figma.com/design/kkmnAnOhXFgMkEhvItfYCr/Health-and-Wellness-Website?node-id=1-2&t=noK6IiuY8ZE2EdAT-1']
+];
+const ph='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
+const web='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>';
+document.getElementById('figs').innerHTML=figs.map(([k,t,p,u])=>`<article class="fc"><div class="ic">${k==='Website'?web:ph}</div><div class="k" style="font-size:13px;font-weight:600;color:var(--deep)">${esc(k)}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><a class="go" href="${esc(u)}" target="_blank" rel="noopener">Open in Figma →</a></article>`).join('');
+const gal=[
+['raya-card-2.jpg','Hari Raya invitation card','Majlis Sambutan Hari Raya Aidilfitri 2025'],
+['sticker-khidmat.jpg','Event sticker','Program Khidmat Bakti Masyarakat'],
+['raya-card-1.jpg','Hari Raya invitation and programme','Front and back of a printed invitation'],
+['sticker-sheet.jpg','Sticker print sheet','Laid out for printing'],
+['banner-khidmat.jpg','Programme banner','Program Khidmat Bakti Masyarakat'],
+['backdrop-taklimat.jpg','Event backdrop','Taklimat Pakaian Seragam & Standard Perilaku Pegawai']
+];
+document.getElementById('gal').innerHTML=gal.map(([f,t,c],i)=>`<button data-i="${i}"><img src="img/${f}" alt="${esc(t)}" loading="lazy"><span><b>${esc(t)}</b>${esc(c)}</span></button>`).join('');
+const lb=document.getElementById('lb');
+document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=gal[+b.dataset.i];document.getElementById('lbi').src='img/'+g[0];document.getElementById('lbi').alt=g[1];document.getElementById('lbc').textContent=g[1]+' · '+g[2];try{lb.showModal()}catch(x){}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+}
+</script>
+</body>
+</html>
