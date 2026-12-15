@@ -109,6 +109,13 @@ nav .links a:hover{background:var(--mist)}
 .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;border:0;background:#0b3d27;color:#fff}
 .card.big p{color:#cfe9db}.card.big .k{color:#5ee3a3}.card.big .tags span{background:rgba(255,255,255,.12);color:#fff}
 .flow{display:grid;gap:8px}.flow div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:15px}.flow b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#04150c;flex:none;font-size:14px}
+.shots{grid-column:1/-1;display:grid;gap:22px}
+.shots h4{margin:0 0 10px;font:600 16px 'Space Grotesk',sans-serif;color:#5ee3a3}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.sg button{display:block;padding:0;border:0;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.08);color:#fff;text-align:left}
+.sg button:hover{background:rgba(255,255,255,.16)}
+.sg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left top}
+.sg span{display:block;padding:10px 14px;font-size:14px}
 @media(max-width:760px){.card.big{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="work"><div class="wrap">
@@ -119,13 +126,18 @@ nav .links a:hover{background:var(--mist)}
 <div class="k">UMPSA · Dec 2025 – present</div>
 <h3 style="font-size:30px">e-Risk: internal risk-reporting system</h3>
 <p>A web system UMPSA officers use to report and manage risks across the university's Pekan and Gambang campuses. I build its web features and database modules for risk assessment and reporting.</p>
-<div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>System design</span></div>
+<p>It takes a risk from initial screening to detailed registration. Each submission goes through review and approval by the officers responsible, with its progress shown along the way. Admins can set up the questions, impact scores and risk matrix themselves.</p>
+<div class="tags"><span>Laravel</span><span>PHP</span><span>Oracle</span><span>Approval workflow</span><span>System design</span></div>
 </div>
 <div class="flow" aria-label="How e-Risk works">
 <div><b>1</b>Officer reports a risk at Pekan or Gambang</div>
 <div><b>2</b>Risk is assessed and rated</div>
 <div><b>3</b>Actions are tracked to closure</div>
 <div><b>4</b>Reports roll up for management</div>
+</div>
+<div class="shots" id="shots">
+<div><h4>User side</h4><div class="sg" id="shots-user"></div></div>
+<div><h4>Admin side</h4><div class="sg" id="shots-admin"></div></div>
 </div>
 </article>
 <div id="cards" style="display:contents"></div>
@@ -229,7 +241,6 @@ footer{background:#07291a;color:#9fd8bb;font-size:14px;padding:22px 0}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const work=[
-['UMPSA','e-Risk risk management system','Laravel and Oracle system that takes a risk from initial screening to detailed registration. Each submission goes through review and approval by the officers responsible, with its progress shown along the way. Admins can set up the questions, impact scores and risk matrix themselves.',['Laravel','Oracle','Approval workflow']],
 ['UMPSA','KALAM blended-learning report','Laravel reporting system for blended learning (PTS), with a semester setup that keeps one semester active and archives the previous semester’s report data.',['Laravel','Reporting','Data archive']],
 ['Kastam Diraja Malaysia, Pahang','Cukai Dalam Negeri website prototype','Designed and built a website prototype for the department’s Cukai Dalam Negeri unit. Supervisors received it well; launch was held back by budget.',['Web design','Prototype','UI/UX']],
 ['Kastam Diraja Malaysia, Pahang','Graphic design for events','Posters, Hari Raya invitation cards, event backdrops, stickers and programme banners for the department.',['Canva','Print','Branding']],
@@ -265,7 +276,19 @@ const gal=[
 ];
 document.getElementById('gal').innerHTML=gal.map(([f,t,c],i)=>`<button data-i="${i}"><img src="img/${f}" alt="${esc(t)}" loading="lazy"><span><b>${esc(t)}</b>${esc(c)}</span></button>`).join('');
 const lb=document.getElementById('lb');
-document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=gal[+b.dataset.i];document.getElementById('lbi').src='img/'+g[0];document.getElementById('lbi').alt=g[1];document.getElementById('lbc').textContent=g[1]+' · '+g[2];try{lb.showModal()}catch(x){}});
+const openLb=g=>{document.getElementById('lbi').src='img/'+g[0];document.getElementById('lbi').alt=g[1];document.getElementById('lbc').textContent=g[1]+' · '+g[2];try{lb.showModal()}catch(x){}};
+document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(gal[+b.dataset.i])});
+const shots=[
+['erisk-screening.png','Risk screening form','e-Risk, user side','user'],
+['erisk-registration.png','Seven-step risk registration','e-Risk, user side','user'],
+['erisk-dashboard.png','Admin dashboard','e-Risk, admin side','admin'],
+['erisk-approval.png','Approval confirmation','e-Risk, admin side','admin'],
+['erisk-comments.png','Approval and taskforce comments','e-Risk, admin side','admin'],
+['erisk-matrix.png','Risk matrix settings','e-Risk, admin side','admin'],
+['erisk-pdf.png','Initial risk assessment PDF','e-Risk, admin side','admin']
+];
+for(const side of ['user','admin'])document.getElementById('shots-'+side).innerHTML=shots.map(([f,t,,s],i)=>s===side?`<button data-i="${i}"><img src="img/${f}" alt="" loading="lazy"><span>${esc(t)}</span></button>`:'').join('');
+document.getElementById('shots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(shots[+b.dataset.i])});
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)}));
